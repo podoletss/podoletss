@@ -14,59 +14,50 @@
 
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/sections/header.css">
+    <link rel="stylesheet" href="css/components.css/buttons.css">
+    <link rel="stylesheet" href="css/sections/hero.css">
 </head>
 
-<body id="top">
-    <header>
-        <div class="header-container">
-            <!-- Logo -->
-            <div class="logo">
-                <img src="logo.png" alt="Logo" width="120" height="40">
-            </div>
-
-            <!-- Navigation Buttons -->
-            <nav>
-                <button type="button">Features</button>
-                <button type="button">Pricing</button>
-            </nav>
-        </div>
+<body>
+    <header class="header">
+        <a class="header__logo" href="/" aria-label="Home">
+            <img src="media/Logo.png" alt="">
+        </a>
+        <nav aria-label="Main navigation">
+            <ul class="header__list">
+                <li><a href="#" class="header__link">News You</a></li>
+                <li><a href="#" class="header__link">About the company</a></li>
+            </ul>
+        </nav>
     </header>
-    <section class="hero">
-        <div class="hero-container">
-            <h1>FOMO</h1>
-            <button type="button">Get Started</button>
-        </div>
-    </section>
-    <section id="s2">
-        <div class="inside">
 
-        </div>
-    </section>
-    <section id="s3">
-        <div class="inside">
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__stack">
+                <img
+                    class="hero__decoration"
+                    src="media/hero-decoration.svg"
+                    alt=""
+                    width="891"
+                    height="1239"
+                    decoding="async"
+                >
+                <img
+                    class="hero__fomo"
+                    src="media/hero-fomo.svg"
+                    alt=""
+                    width="1328"
+                    height="473"
+                    decoding="async"
+                >
+                <h1 id="hero-title" class="hero__title">FOMO</h1>
+            </div>
+            <a href="#site-footer" class="button button--primary-l">get the truth now</a>
+        </section>
+    </main>
 
-        </div>
-    </section>
-    <section id="s4">
-        <div class="inside">
-
-        </div>
-    </section>
-    <section id="s4">
-        <div class="inside">
-
-        </div>
-    </section>
-    <section id="s5">
-        <div class="inside">
-
-        </div>
-    </section>
-    <footer>
-        <div class="inside"></div>
-    </footer>
+    <footer id="site-footer" class="footer"></footer>
 </body>
 
 </html>

@@ -1,0 +1,82 @@
+.hero {
+    --hero-ref: 1440;
+    --hero-bg-w: 2529;
+    --hero-bg-h: 1612;
+    --hero-decoration-w: 890.527;
+    --hero-decoration-h: 1238.978;
+    --hero-fomo-w: 1328;
+    --hero-fomo-h: 473;
+    --hero-gap: var(--space-md);
+    --hero-pad-x: var(--space-sm);
+    --hero-pad-y: var(--space-lg);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--hero-gap);
+    max-width: none;
+    width: 100%;
+    min-height: 100vh;
+    margin-inline: auto;
+    padding: var(--hero-pad-y) var(--hero-pad-x);
+    overflow: hidden;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: calc(var(--hero-bg-w) * 100vw / var(--hero-ref));
+    aspect-ratio: var(--hero-bg-w) / var(--hero-bg-h);
+    transform: translate(-50%, -50%);
+    background: url("../../media/hero-background.png") center / cover no-repeat;
+    pointer-events: none;
+}
+
+.hero__stack {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: var(--container-width);
+}
+
+.hero__stack > * {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    justify-self: center;
+    align-self: center;
+}
+
+.hero__stack img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.hero__decoration {
+    z-index: 0;
+    width: calc(var(--hero-decoration-w) * 100vw / var(--hero-ref));
+    aspect-ratio: var(--hero-decoration-w) / var(--hero-decoration-h);
+    transform: rotate(90deg);
+    transform-origin: center;
+}
+
+.hero__fomo {
+    z-index: 1;
+    width: calc(var(--hero-fomo-w) * 100vw / var(--hero-ref));
+    aspect-ratio: var(--hero-fomo-w) / var(--hero-fomo-h);
+}
+
+.hero__title {
+    z-index: 2;
+    margin: 0;
+}

@@ -1,4 +1,15 @@
 :root {
+   /* ================= SPACING ================= */
+    --container-width: 1440px;
+    --space-xl: 120px;
+    --space-lg: 80px;
+    --space-md: 48px;
+    --space-sm: 20px;
+
+ /* ================= EFFECTS ================= */
+     --bg-blur: 20px;
+     
+   
     /* ================= COLORS ================= */
 
     /* Primary */
@@ -19,7 +30,7 @@
     --secondary-400: #FF3B3B;
     --secondary-450: #FF2425;
     --secondary-500: #FD0001;
-    --secondary-600: #FD0001;
+    --secondary-600: #C70001;
     --secondary-700: #A40001;
     --secondary-800: #760000;
     --secondary-900: #4E0000;
@@ -51,19 +62,38 @@
     --text-h2: 32px;
     --text-h3: 24px;
     --text-body: 16px;
-    --text-small: 14px;
     --text-caption: 12px;
+    /* Button label: use with --lh-button, --ls-button, --fw-button, --tt-button */
+    --text-button: 14px;
 
     /* Line heights */
     --lh-h1: 122%;
     --lh-h2: 120%;
+    --lh-h3: normal;
     --lh-body: 146%;
+    --lh-caption: normal;
+    --lh-button: normal;
 
     /* Letter spacing */
-    --ls-h1: 0.15em;
-    --ls-h2: 0.05em;
-    --ls-h3: 0.05em;
-    --ls-caption: 0.03em;
+    /* Heading1: spec listed 96px — use 9.6px if that was a decimal typo; change to 96px only if intended */
+    --ls-h1: 96px;
+    --ls-h2: 1.6px;
+    --ls-h3: 1.2px;
+    --ls-caption: 0.36px;
+    --ls-button: 1.96px;
+
+    /* Font weights */
+    --fw-h1: 500;
+    --fw-h2: 600;
+    --fw-h3: 600;
+    --fw-body: 400;
+    --fw-caption: 400;
+    --fw-button: 500;
+
+    /* Text transform */
+    --tt-h1: uppercase;
+    --tt-h3: capitalize;
+    --tt-button: uppercase;
 }
 
 /* ================= BASE ================= */
@@ -71,6 +101,8 @@
 body {
     font-family: var(--font-body);
     font-size: var(--text-body);
+    font-style: normal;
+    font-weight: var(--fw-body);
     line-height: var(--lh-body);
     color: var(--text-primary);
 }
@@ -80,28 +112,46 @@ body {
 h1 {
     font-family: var(--font-heading);
     font-size: var(--text-h1);
+    font-style: normal;
+    font-weight: var(--fw-h1);
     line-height: var(--lh-h1);
     letter-spacing: var(--ls-h1);
-    font-weight: 500;
+    text-transform: var(--tt-h1);
 }
 
 h2 {
     font-family: var(--font-heading);
     font-size: var(--text-h2);
+    font-style: normal;
+    font-weight: var(--fw-h2);
     line-height: var(--lh-h2);
     letter-spacing: var(--ls-h2);
-    font-weight: 600;
 }
 
 h3 {
     font-family: var(--font-heading);
     font-size: var(--text-h3);
+    font-style: normal;
+    font-weight: var(--fw-h3);
+    line-height: var(--lh-h3);
     letter-spacing: var(--ls-h3);
+    text-transform: var(--tt-h3);
+}
+
+/* ================= CAPTION ================= */
+
+.caption {
+    font-family: var(--font-body);
+    font-size: var(--text-caption);
+    font-style: normal;
+    font-weight: var(--fw-caption);
+    line-height: var(--lh-caption);
+    letter-spacing: var(--ls-caption);
 }
 
 header,
 section,
 footer {
-    padding-top: var(--max-width);
-
+    max-width: var(--container-width);
+    margin-inline: auto;
 }
